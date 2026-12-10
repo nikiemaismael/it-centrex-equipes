@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0756a5">
+  <title>Équipes IT Centrex | Répartition des joueurs</title>
+  <style>
+    :root { color-scheme: light; --ink:#172b42; --muted:#64748b; --line:#e1e8f0; --paper:#ffffff; --green:#0756a5; --green-dark:#064580; --lime:#bfdbfe; --canvas:#f3f7fc; --shadow:0 16px 45px rgba(18,55,91,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--canvas); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    button,input,textarea { font:inherit; }
+    .shell { max-width:1080px; margin:0 auto; padding:0 30px 64px; }
+    header { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(20,55,90,.12); }
+    .brand { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:800; letter-spacing:-.035em; }
+    .brand-icon { width:34px; height:34px; border-radius:11px; background:var(--green); color:white; display:grid; place-items:center; }
+    .brand-icon svg { width:20px; height:20px; }
+    .header-note { color:var(--muted); font-size:12px; font-weight:600; }
+    main { padding-top:70px; }
+    .intro { max-width:610px; margin:0 0 34px; }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.15em; font-size:10px; font-weight:800; margin:0 0 13px; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(38px,6vw,57px); line-height:1.04; letter-spacing:-.045em; font-weight:500; margin:0; }
+    .subtitle { color:var(--muted); font-size:15px; line-height:1.65; margin:16px 0 0; max-width:470px; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr); gap:20px; align-items:start; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
+    .setup { padding:23px; }
+    .card-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:21px; }
+    h2 { font-size:16px; margin:0; letter-spacing:-.02em; }
+    .step { color:#858d82; font-size:10px; font-weight:750; text-transform:uppercase; letter-spacing:.1em; }
+    label { display:block; color:#434d45; font-size:12px; font-weight:700; margin-bottom:9px; }
+    textarea { display:block; width:100%; min-height:191px; resize:vertical; border:1px solid #dfe2d9; border-radius:10px; background:#fff; color:var(--ink); padding:13px 14px; outline:none; line-height:1.65; font-size:13px; transition:border-color .18s,box-shadow .18s; }
+    textarea:focus,input:focus { border-color:#7aaddb; box-shadow:0 0 0 3px rgba(7,86,165,.12); }
+    textarea::placeholder { color:#a5aaa2; }
+    .field-note { color:#899187; font-size:11px; margin:8px 0 21px; }
+    .settings { display:flex; align-items:end; justify-content:space-between; gap:14px; padding:17px 0 19px; border-top:1px solid #ecece5; }
+    .settings label { margin-bottom:0; }
+    .settings-hint { color:#92998f; font-size:10px; margin-top:5px; }
+    .counter { display:flex; align-items:center; gap:12px; }
+    .counter button { width:30px; height:30px; border:1px solid var(--line); background:white; border-radius:8px; display:grid; place-items:center; cursor:pointer; color:#495249; font-size:17px; }
+    .counter button:hover { background:#eef5fc; }
+    .counter input { width:45px; height:35px; border:1px solid var(--line); border-radius:8px; text-align:center; font-weight:750; color:var(--ink); outline:none; }
+    .actions { display:flex; align-items:center; gap:13px; }
+    .primary { width:100%; min-height:47px; display:flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:9px; background:var(--green); color:white; font-size:13px; font-weight:750; cursor:pointer; transition:background .15s,transform .15s; }
+    .primary:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .primary svg { width:16px; height:16px; }
+    .error { min-height:17px; margin:10px 0 0; color:#aa3b37; font-size:11px; }
+    .result { min-height:376px; padding:23px; }
+    .result-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:17px; }
+    .result-meta { display:flex; align-items:center; gap:6px; color:#879087; font-size:11px; }
+    .result-meta svg { width:14px; height:14px; }
+    .placeholder { min-height:285px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px dashed #dde0d6; border-radius:11px; color:#758077; padding:24px; }
+    .placeholder-icon { width:47px; height:47px; border-radius:15px; background:#eaf3fc; color:var(--green); display:grid; place-items:center; margin-bottom:15px; }
+    .placeholder-icon svg { width:24px; height:24px; }
+    .placeholder strong { font-size:13px; color:#455148; margin-bottom:6px; }
+    .placeholder span { max-width:220px; font-size:11px; line-height:1.55; }
+    .teams { display:grid; grid-template-columns:1fr; gap:10px; max-height:510px; overflow:auto; padding:1px 3px 1px 0; }
+    .team { border:1px solid var(--line); border-radius:11px; overflow:hidden; animation:appear .3s both; }
+    .team-head { padding:10px 12px; background:var(--team-soft); display:flex; justify-content:space-between; align-items:center; }
+    .team-name { display:flex; align-items:center; gap:9px; font-size:12px; font-weight:800; }
+    .team-dot { width:8px; height:8px; border-radius:50%; background:var(--team); }
+    .team-count { color:#737c72; font-size:10px; background:rgba(255,255,255,.8); padding:4px 8px; border-radius:20px; }
+    .player-list { list-style:none; margin:0; padding:6px 12px 8px; }
+    .player-list li { padding:7px 0; display:flex; align-items:center; gap:9px; font-size:12px; border-bottom:1px solid #f0f0ea; }
+    .player-list li:last-child { border-bottom:0; }
+    .player-num { width:21px; height:21px; border-radius:7px; display:grid; place-items:center; background:#f2f2ec; color:#788076; font-size:9px; font-weight:800; }
+    .empty-team { font-size:11px!important; color:#8b9288; font-style:italic; }
+    .result-actions { display:flex; gap:9px; margin-top:14px; }
+    .secondary { min-height:38px; flex:1; display:flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--line); background:white; border-radius:8px; color:#515b52; font-size:11px; font-weight:700; cursor:pointer; }
+    .secondary:hover { background:#f6f7f1; }
+    .secondary svg { width:14px; height:14px; }
+    .hidden { display:none!important; }
+    footer { padding-top:20px; text-align:center; color:#9aa096; font-size:10px; }
+    @keyframes appear { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:760px) { .shell { padding:0 18px 42px; } main { padding-top:45px; } .layout { grid-template-columns:1fr; } .result { min-height:unset; } .placeholder { min-height:205px; } header { height:66px; } .header-note { font-size:10px; } }
+    @media (max-width:390px) { .setup,.result { padding:17px; } .settings { align-items:start; flex-direction:column; } .header-note { display:none; } }
+    @media print { body { background:white; } header,.intro,.setup,.result-actions,footer { display:none!important; } main { padding:0; } .shell { max-width:100%; padding:0; } .layout { display:block; } .result { border:0; box-shadow:none; padding:0; } .teams { grid-template-columns:repeat(2,1fr); max-height:none; overflow:visible; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div> IT Centrex <span class="brand-divider"></span> Équipes</div>
+      <div class="header-note">Espace collaboratif - Côte d Ivoire</div>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">IT CENTREX - VIE D EQUIPE</p>
+        <h1>L esprit d equipe commence ici.</h1>
+        <p class="subtitle">Un outil interne pour organiser vos activités d équipe. Répartissez les participants de façon équilibrée, en quelques secondes.</p>
+      </section>
+      <section class="layout" aria-label="Création des équipes">
+        <form class="card setup" id="form">
+          <div class="card-heading"><h2>Préparer la répartition</h2><span class="step">01 — Configuration</span></div>
+          <label for="players">Les joueurs</label>
+          <textarea id="players" placeholder="Un nom par ligne&#10;Ex. :&#10;Aminata&#10;Karim&#10;Fatou&#10;Yao"></textarea>
+          <p class="field-note">Un joueur par ligne · les doublons sont acceptés.</p>
+          <div class="settings">
+            <div><label for="teamCount">Nombre d’équipes</label><div class="settings-hint">De 2 à 20 équipes</div></div>
+            <div class="counter"><button type="button" id="minus" aria-label="Retirer une équipe">−</button><input id="teamCount" type="number" min="2" max="20" value="2" aria-label="Nombre d’équipes"><button type="button" id="plus" aria-label="Ajouter une équipe">+</button></div>
+          </div>
+          <button class="primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>Former les équipes</button>
+          <p class="error" id="error" role="alert"></p>
+        </form>
+        <section class="card result" aria-live="polite">
+          <div class="result-head"><h2>Votre répartition</h2><span class="result-meta" id="resultMeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg> En attente</span></div>
+          <div class="placeholder" id="placeholder"><div class="placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div><strong>Vos équipes apparaîtront ici</strong><span>Ajoutez les noms des joueurs, puis lancez la répartition.</span></div>
+          <div class="teams hidden" id="teams"></div>
+          <div class="result-actions hidden" id="resultActions"><button class="secondary" id="reshuffle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M4 7h12a4 4 0 0 1 4 4m-12 10-4-4 4-4m4 4H8a4 4 0 0 1-4-4"/></svg>Remélanger</button><button class="secondary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copier</button><button class="secondary" id="print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Imprimer</button></div>
+        </section>
+      </section>
+    </main>
+    <footer>IT Centrex - La confiance, la qualité et l esprit d équipe au quotidien.</footer>
+  </div>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const form = $('#form');
+    const playerInput = $('#players');
+    const teamInput = $('#teamCount');
+    const error = $('#error');
+    const teamsBox = $('#teams');
+    const placeholder = $('#placeholder');
+    const resultMeta = $('#resultMeta');
+    const resultActions = $('#resultActions');
+    let playerNames = [];
+    let lastTeamCount = 2;
+    const palette = [
+      { color:"#0756a5", soft:"#edf5fc" }, { color:"#1682c4", soft:"#eef7fc" },
+      { color:"#3d6f9e", soft:"#eff4f9" }, { color:"#397a88", soft:"#eef6f7" },
+      { color:"#285b91", soft:"#eef3f9" }, { color:"#2386a0", soft:"#edf7f9" },
+      { color:"#436fbb", soft:"#f0f3fb" }, { color:"#25718d", soft:"#eef5f7" },
+      { color:"#315f86", soft:"#eef3f7" }, { color:"#17809c", soft:"#edf6f8" },
+      { color:"#406ba6", soft:"#eff3f9" }, { color:"#24819a", soft:"#eef6f8" },
+      { color:"#345b88", soft:"#eef2f8" }, { color:"#237895", soft:"#eef5f7" },
+      { color:"#3e6eaa", soft:"#eff3f9" }, { color:"#267c91", soft:"#eef6f7" },
+      { color:"#2c5e94", soft:"#eef3f9" }, { color:"#20829c", soft:"#edf6f8" },
+      { color:"#42699e", soft:"#f0f3f8" }, { color:"#26748b", soft:"#eef5f7" },
+      { color:'#407d52', soft:'#edf4e9' }, { color:'#3e7294', soft:'#edf3f6' },
+      { color:'#c27a3a', soft:'#fbf2e8' }, { color:'#8868a1', soft:'#f3eff6' },
+      { color:'#bd5e64', soft:'#f9eeee' }, { color:'#538d87', soft:'#edf5f3' },
+      { color:'#a78b34', soft:'#f7f4e6' }, { color:'#5d719f', soft:'#eff1f7' },
+      { color:'#ba704f', soft:'#f8f0ec' }, { color:'#678a48', soft:'#f0f4e9' },
+      { color:'#9d6684', soft:'#f6eff3' }, { color:'#54809a', soft:'#edf3f6' },
+      { color:'#a26048', soft:'#f7efeb' }, { color:'#657d62', soft:'#eff3ee' },
+      { color:'#806aab', soft:'#f1eff6' }, { color:'#bb7541', soft:'#f9f1e8' },
+      { color:'#527b75', soft:'#edf3f1' }, { color:'#9e5e6a', soft:'#f6eef0' },
+      { color:'#788246', soft:'#f3f4e9' }, { color:'#59729a', soft:'#eef1f6' }
+    ];
+    function readNames() {
+      return playerInput.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
+    }
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+    function makeTeams() {
+      error.textContent = '';
+      playerNames = readNames();
+      const teamCount = Number(teamInput.value);
+      if (playerNames.length < 2) {
+        error.textContent = 'Ajoutez au moins deux joueurs pour former les équipes.';
+        playerInput.focus();
+        return;
+      }
+      if (!Number.isInteger(teamCount) || teamCount < 2 || teamCount > 20) {
+        error.textContent = 'Choisissez entre 2 et 20 équipes.';
+        teamInput.focus();
+        return;
+      }
+      lastTeamCount = teamCount;
+      const teams = Array.from({ length:teamCount }, () => []);
+      shuffle([...playerNames]).forEach((player, index) => teams[index % teamCount].push(player));
+      render(teams);
+    }
+    function render(teams) {
+      teamsBox.replaceChildren();
+      teams.forEach((members, index) => {
+        const colors = palette[index % palette.length];
+        const team = document.createElement('article');
+        team.className = 'team';
+        team.style.setProperty('--team', colors.color);
+        team.style.setProperty('--team-soft', colors.soft);
+        team.style.animationDelay = `${Math.min(index * 45, 300)}ms`;
+        const head = document.createElement('div');
+        head.className = 'team-head';
+        const name = document.createElement('div');
+        name.className = 'team-name';
+        const dot = document.createElement('span');
+        dot.className = 'team-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        name.append(dot, document.createTextNode(`Équipe ${index + 1}`));
+        const count = document.createElement('span');
+        count.className = 'team-count';
+        count.textContent = `${members.length} joueur${members.length > 1 ? 's' : ''}`;
+        head.append(name, count);
+        const list = document.createElement('ul');
+        list.className = 'player-list';
+        if (members.length) {
+          members.forEach((player, playerIndex) => {
+            const item = document.createElement('li');
+            const number = document.createElement('span');
+            number.className = 'player-num';
+            number.textContent = String(playerIndex + 1).padStart(2, '0');
+            item.append(number, document.createTextNode(player));
+            list.append(item);
+          });
+        } else {
+          const item = document.createElement('li');
+          item.className = 'empty-team';
+          item.textContent = 'En attente de joueurs';
+          list.append(item);
+        }
+        team.append(head, list);
+        teamsBox.append(team);
+      });
+      placeholder.classList.add('hidden');
+      teamsBox.classList.remove('hidden');
+      resultActions.classList.remove('hidden');
+      resultMeta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2.5 1.5"/></svg>';
+      resultMeta.append(document.createTextNode(` ${playerNames.length} joueurs · ${lastTeamCount} équipes`));
+    }
+    $('#minus').addEventListener('click', () => { teamInput.value = Math.max(2, Number(teamInput.value || 2) - 1); });
+    $('#plus').addEventListener('click', () => { teamInput.value = Math.min(20, Number(teamInput.value || 2) + 1); });
+    form.addEventListener('submit', (event) => { event.preventDefault(); makeTeams(); });
+    $('#reshuffle').addEventListener('click', () => {
+      if (readNames().length !== playerNames.length || readNames().some((name, i) => name !== playerNames[i]) || Number(teamInput.value) !== lastTeamCount) {
+        makeTeams();
+        return;
+      }
+      makeTeams();
+    });
+    $('#copy').addEventListener('click', async (event) => {
+      const text = [...teamsBox.querySelectorAll('.team')].map(team => {
+        const name = team.querySelector('.team-name').textContent;
+        const members = [...team.querySelectorAll('.player-list li:not(.empty-team)')].map(item => item.lastChild.textContent);
+        return `${name}\n${members.map(member => `• ${member}`).join('\n')}`;
+      }).join('\n\n');
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.lastChild.textContent = ' Copié !';
+        window.setTimeout(() => { button.lastChild.textContent = 'Copier'; }, 1600);
+      } catch {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.append(helper);
+        helper.select();
+        document.execCommand('copy');
+        helper.remove();
+        button.lastChild.textContent = ' Copié !';
+        window.setTimeout(() => { button.lastChild.textContent = 'Copier'; }, 1600);
+      }
+    });
+    $('#print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
