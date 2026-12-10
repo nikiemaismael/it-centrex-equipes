@@ -4,23 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0756a5">
-  <title>Équipes IT Centrex | Répartition des joueurs</title>
+  <title>IT Centrex | Nos activités</title>
   <style>
     :root { color-scheme: light; --ink:#172b42; --muted:#64748b; --line:#e1e8f0; --paper:#ffffff; --green:#0756a5; --green-dark:#064580; --lime:#bfdbfe; --canvas:#f3f7fc; --shadow:0 16px 45px rgba(18,55,91,.08); }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; background:var(--canvas); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
     button,input,textarea { font:inherit; }
     .shell { max-width:1080px; margin:0 auto; padding:0 30px 64px; }
-    header { height:78px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(20,55,90,.12); }
-    .brand { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:800; letter-spacing:-.035em; }
-    .brand-icon { width:34px; height:34px; border-radius:11px; background:var(--green); color:white; display:grid; place-items:center; }
-    .brand-icon svg { width:20px; height:20px; }
-    .header-note { color:var(--muted); font-size:12px; font-weight:600; }
-    main { padding-top:70px; }
-    .intro { max-width:610px; margin:0 0 34px; }
-    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.15em; font-size:10px; font-weight:800; margin:0 0 13px; }
-    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(38px,6vw,57px); line-height:1.04; letter-spacing:-.045em; font-weight:500; margin:0; }
-    .subtitle { color:var(--muted); font-size:15px; line-height:1.65; margin:16px 0 0; max-width:470px; }
+    header { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:18px; padding:0 20px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 8px 28px rgba(18,55,91,.06); }
+    .brand { display:flex; align-items:center; gap:13px; min-width:0; }
+    .brand-icon { width:44px; height:44px; border-radius:13px; background:linear-gradient(145deg,#0874c9,#064580); color:white; box-shadow:0 5px 12px rgba(7,86,165,.2); display:grid; place-items:center; }
+    .brand-icon svg { width:22px; height:22px; }
+    .brand-wordmark { display:flex; flex-direction:column; gap:3px; }
+    .brand-name { color:#153c68; font-size:13px; font-weight:850; letter-spacing:.075em; text-transform:uppercase; white-space:nowrap; }
+    .brand-caption { color:#8794a4; font-size:8px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; white-space:nowrap; }
+    .brand-divider { width:1px; height:34px; background:var(--line); margin:0 3px; }
+    .product-chip { display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid #d8e8f7; border-radius:999px; background:#f0f7fd; color:#0756a5; font-size:11px; font-weight:750; white-space:nowrap; }
+    .product-dot { width:7px; height:7px; border-radius:50%; background:#1682c4; box-shadow:0 0 0 3px #deeffb; }
+        .header-note { display:flex; align-items:center; gap:8px; color:#526780; font-size:11px; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
+    .header-location { width:29px; height:29px; display:grid; place-items:center; border-radius:9px; color:#0756a5; background:#edf5fc; }
+    .header-location svg { width:15px; height:15px; }
+    main { padding-top:32px; }
     .layout { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr); gap:20px; align-items:start; }
     .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); }
     .setup { padding:23px; }
@@ -71,29 +75,29 @@
     .hidden { display:none!important; }
     footer { padding-top:20px; text-align:center; color:#9aa096; font-size:10px; }
     @keyframes appear { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
-    @media (max-width:760px) { .shell { padding:0 18px 42px; } main { padding-top:45px; } .layout { grid-template-columns:1fr; } .result { min-height:unset; } .placeholder { min-height:205px; } header { height:66px; } .header-note { font-size:10px; } }
-    @media (max-width:390px) { .setup,.result { padding:17px; } .settings { align-items:start; flex-direction:column; } .header-note { display:none; } }
+    @media (max-width:760px) { .shell { padding:0 18px 42px; } main { padding-top:24px; } .layout { grid-template-columns:1fr; } .result { min-height:unset; } .placeholder { min-height:205px; } header { min-height:68px; padding:0 14px; } .brand { gap:10px; } .brand-icon { width:39px; height:39px; } .header-note { font-size:10px; } }
+    @media (max-width:390px) { .setup,.result { padding:17px; } .settings { align-items:start; flex-direction:column; } .header-note,.brand-caption,.brand-divider { display:none; } .product-chip { padding:8px 10px; font-size:10px; } .brand-name { font-size:11px; } }
     @media print { body { background:white; } header,.intro,.setup,.result-actions,footer { display:none!important; } main { padding:0; } .shell { max-width:100%; padding:0; } .layout { display:block; } .result { border:0; box-shadow:none; padding:0; } .teams { grid-template-columns:repeat(2,1fr); max-height:none; overflow:visible; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <header>
-      <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div> IT Centrex <span class="brand-divider"></span> Équipes</div>
-      <div class="header-note">Espace collaboratif · Côte d’Ivoire</div>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div>
+        <div class="brand-wordmark"><span class="brand-name">IT Centrex</span><span class="brand-caption">Technologies &amp; services</span></div>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="product-chip"><span class="product-dot" aria-hidden="true"></span>Nos activités</span>
+      </div>
+      <div class="header-note"><span class="header-location" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Côte d’Ivoire</div>
     </header>
     <main>
-      <section class="intro">
-        <p class="eyebrow">IT CENTREX · VIE D’ÉQUIPE</p>
-        <h1>L’esprit d’équipe commence ici.</h1>
-        <p class="subtitle">Un outil interne pour organiser vos activités d’équipe. Répartissez les participants de façon équilibrée, en quelques secondes.</p>
-      </section>
       <section class="layout" aria-label="Création des équipes">
         <form class="card setup" id="form">
           <div class="card-heading"><h2>Préparer la répartition</h2><span class="step">01 — Configuration</span></div>
-          <label for="players">Les joueurs</label>
+          <label for="players">Les membres</label>
           <textarea id="players" placeholder="Un nom par ligne&#10;Ex. :&#10;Aminata&#10;Karim&#10;Fatou&#10;Yao"></textarea>
-          <p class="field-note">Un joueur par ligne · les doublons sont acceptés.</p>
+          <p class="field-note">Un membre par ligne · les doublons sont acceptés.</p>
           <div class="settings">
             <div><label for="teamCount">Nombre d’équipes</label><div class="settings-hint">De 2 à 20 équipes</div></div>
             <div class="counter"><button type="button" id="minus" aria-label="Retirer une équipe">−</button><input id="teamCount" type="number" min="2" max="20" value="2" aria-label="Nombre d’équipes"><button type="button" id="plus" aria-label="Ajouter une équipe">+</button></div>
@@ -103,13 +107,13 @@
         </form>
         <section class="card result" aria-live="polite">
           <div class="result-head"><h2>Votre répartition</h2><span class="result-meta" id="resultMeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3"/></svg> En attente</span></div>
-          <div class="placeholder" id="placeholder"><div class="placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div><strong>Vos équipes apparaîtront ici</strong><span>Ajoutez les noms des joueurs, puis lancez la répartition.</span></div>
+          <div class="placeholder" id="placeholder"><div class="placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1H3.5Z"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.4v.6h-4"/></svg></div><strong>Vos équipes apparaîtront ici</strong><span>Ajoutez les noms des membres, puis lancez la répartition.</span></div>
           <div class="teams hidden" id="teams"></div>
           <div class="result-actions hidden" id="resultActions"><button class="secondary" id="reshuffle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M4 7h12a4 4 0 0 1 4 4m-12 10-4-4 4-4m4 4H8a4 4 0 0 1-4-4"/></svg>Remélanger</button><button class="secondary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copier</button><button class="secondary" id="print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Imprimer</button></div>
         </section>
       </section>
     </main>
-    <footer>IT Centrex - La confiance, la qualité et l esprit d’équipe au quotidien.</footer>
+    <footer>IT Centrex · Nos activités, en équipe.</footer>
   </div>
   <script>
     const $ = (selector) => document.querySelector(selector);
@@ -160,7 +164,7 @@
       playerNames = readNames();
       const teamCount = Number(teamInput.value);
       if (playerNames.length < 2) {
-        error.textContent = 'Ajoutez au moins deux joueurs pour former les équipes.';
+        error.textContent = 'Ajoutez au moins deux membres pour former les équipes.';
         playerInput.focus();
         return;
       }
@@ -193,7 +197,7 @@
         name.append(dot, document.createTextNode(`Équipe ${index + 1}`));
         const count = document.createElement('span');
         count.className = 'team-count';
-        count.textContent = `${members.length} joueur${members.length > 1 ? 's' : ''}`;
+        count.textContent = `${members.length} membre${members.length > 1 ? 's' : ''}`;
         head.append(name, count);
         const list = document.createElement('ul');
         list.className = 'player-list';
@@ -209,7 +213,7 @@
         } else {
           const item = document.createElement('li');
           item.className = 'empty-team';
-          item.textContent = 'En attente de joueurs';
+          item.textContent = 'En attente de membres';
           list.append(item);
         }
         team.append(head, list);
@@ -219,7 +223,7 @@
       teamsBox.classList.remove('hidden');
       resultActions.classList.remove('hidden');
       resultMeta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2.5 1.5"/></svg>';
-      resultMeta.append(document.createTextNode(` ${playerNames.length} joueurs · ${lastTeamCount} équipes`));
+      resultMeta.append(document.createTextNode(` ${playerNames.length} membres · ${lastTeamCount} équipes`));
     }
     $('#minus').addEventListener('click', () => { teamInput.value = Math.max(2, Number(teamInput.value || 2) - 1); });
     $('#plus').addEventListener('click', () => { teamInput.value = Math.min(20, Number(teamInput.value || 2) + 1); });
